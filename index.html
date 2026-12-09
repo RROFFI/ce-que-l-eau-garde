@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000511">
 <title>Ce que l’eau garde</title>
-<meta name="description" content="Bal du Nouvel An au palais Lucia, le jeudi 31 décembre 2026 à 20 heures.">
+<meta name="description" content="Bal du Nouvel An au palais Lucia, le jeudi 31 décembre 2026 à 19 heures.">
 <meta property="og:title" content="Ce que l’eau garde">
-<meta property="og:description" content="Vous êtes convié au bal du Nouvel An, au palais Lucia, le jeudi 31 décembre 2026 à 20 heures.">
+<meta property="og:description" content="Vous êtes convié au bal du Nouvel An, au palais Lucia, le jeudi 31 décembre 2026 à 19 heures.">
 <meta property="og:image" content="https://rroffi.github.io/ce-que-l-eau-garde/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -79,10 +79,11 @@ li::marker{color:var(--or)}
   clip-path:polygon(0 1.1%,7% 0,14% .9%,22% .1%,31% 1%,39% .2%,48% 1%,56% 0,65% .8%,73% .1%,82% 1%,91% .2%,100% .8%,99.5% 34%,100% 67%,99.6% 99.2%,90% 100%,81% 99.2%,72% 100%,63% 99.3%,54% 100%,45% 99.1%,36% 99.9%,27% 99.1%,18% 100%,9% 99.2%,0 100%,.5% 66%,0 33%)}
 .lettre p{margin:0 0 .95em}
 .lettre .salut{font-style:italic}
-.signe-bloc{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:1.3em}
-.lettre .signature{margin:0;font-family:"Italianno","Snell Roundhand",cursive;font-size:52px;line-height:.9;color:#3b2a12}
-.lettre .qualite{margin:.4em 0 0;font-size:15px;line-height:1.4;font-style:italic;color:var(--encre-douce)}
-.signe-bloc .sceau{width:60px;height:60px;font-size:27px;margin-bottom:4px}
+.signe-bloc{margin-top:1.3em}
+.signe-pied{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:.35em}
+.lettre .signature{margin:0;font-family:"Italianno","Snell Roundhand",cursive;font-size:clamp(40px,12vw,52px);line-height:.95;color:#3b2a12}
+.lettre .qualite{margin:0;font-size:15px;line-height:1.4;font-style:italic;color:var(--encre-douce)}
+.signe-pied .sceau{width:60px;height:60px;font-size:23px}
 
 /* Juillet */
 .date{float:left;margin:4px 18px 4px 0;text-align:center;color:var(--or);font-style:italic;line-height:.86}
@@ -100,9 +101,9 @@ li::marker{color:var(--or)}
 .liste{list-style:none;margin:0;padding:0}
 .invite{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;margin:0;padding:15px 0;border-bottom:1px solid rgba(216,179,106,.12)}
 .invite:last-child{border-bottom:0}
-.invite .sceau{width:46px;height:46px;font-size:22px;margin-top:1px}
+.invite .sceau{width:46px;height:46px;font-size:18px;margin-top:1px}
 .invite .nom{margin:0;font-size:21px;line-height:1.25;font-style:italic;color:var(--ivoire)}
-.invite .joueur{margin-left:7px;font-style:normal;font-size:16px;color:var(--or)}
+.invite .joueur{margin-left:8px;font-size:16px;color:var(--or)}
 .invite .role{margin:3px 0 0;font-size:16px;line-height:1.45;color:var(--ecume-douce)}
 .invite.toi{margin:0 -12px;padding:15px 12px;border-radius:2px;border-bottom-color:transparent;
   background:linear-gradient(90deg,rgba(216,179,106,.16),rgba(216,179,106,.02))}
@@ -110,7 +111,7 @@ li::marker{color:var(--or)}
 .carte{margin:0}
 .portrait{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:#0b1a21;box-shadow:inset 0 0 0 1px rgba(216,179,106,.2)}
 .portrait::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c)}
-.portrait .sceau{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;font-size:30px}
+.portrait .sceau{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;font-size:25px}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .portrait img.chargee{opacity:1}
 .carte .nom{margin:9px 0 0;font-size:20px;line-height:1.15;font-style:italic;color:var(--ivoire)}
@@ -130,7 +131,7 @@ li::marker{color:var(--or)}
   background:linear-gradient(180deg,#d3dee2,#b3c3ca);clip-path:polygon(0 0,100% 0,50% 100%);
   transition:transform .8s cubic-bezier(.45,.05,.2,1) .25s}
 .enveloppe .cachet{position:absolute;left:50%;top:62%;width:66px;height:66px;margin:-33px 0 0 -33px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.32))}
-.cachet .sceau{position:absolute;inset:0;width:auto;height:auto;font-size:31px;box-shadow:inset 0 -5px 9px rgba(0,0,0,.32),inset 0 3px 6px rgba(255,255,255,.16)}
+.cachet .sceau{position:absolute;inset:0;width:auto;height:auto;font-size:26px;box-shadow:inset 0 -5px 9px rgba(0,0,0,.32),inset 0 3px 6px rgba(255,255,255,.16)}
 .cachet .g{clip-path:polygon(0 0,55% 0,47% 46%,53% 58%,45% 100%,0 100%)}
 .cachet .d{clip-path:polygon(55% 0,100% 0,100% 100%,45% 100%,53% 58%,47% 46%)}
 .briser{appearance:none;cursor:pointer;margin:34px 0 0;padding:13px 30px;border:1px solid rgba(216,179,106,.75);border-radius:2px;
@@ -155,7 +156,7 @@ li::marker{color:var(--or)}
   color:rgba(255,255,255,.88);font-style:italic;font-size:34px;line-height:1;
   text-shadow:0 -1px 0 rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.12)}
 .sceau::before{content:"";position:absolute;inset:10%;border-radius:50%;border:1.5px solid rgba(255,255,255,.2)}
-.sceau span{position:relative;transform:translateY(-1px)}
+.sceau span{position:relative;transform:translateY(-1px);letter-spacing:-.03em}
 
 /* Ce que sait le personnage */
 .secret{padding:0}
@@ -168,9 +169,9 @@ li::marker{color:var(--or)}
 .medaillon{position:relative;width:76px;height:76px;border-radius:50%;overflow:hidden}
 .medaillon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .medaillon img.chargee{opacity:1}
-.medaillon .sceau{width:100%;height:100%;font-size:36px;box-shadow:inset 0 -5px 9px rgba(0,0,0,.32),inset 0 3px 6px rgba(255,255,255,.16)}
+.medaillon .sceau{width:100%;height:100%;font-size:30px;box-shadow:inset 0 -5px 9px rgba(0,0,0,.32),inset 0 3px 6px rgba(255,255,255,.16)}
 .identite .nom{margin:0;font-size:30px;line-height:1.08;font-style:italic}
-.identite .joue{margin:2px 0 0;font-size:16px;color:var(--encre-douce)}
+.identite .joue{margin:3px 0 0;font-size:16px;line-height:1.4;color:var(--encre-douce)}
 .identite .ruban{display:flex;align-items:center;gap:9px;margin:6px 0 0;font-size:16px;color:var(--encre-douce)}
 .ruban svg{width:34px;height:11px;flex:none}
 .bloc h3{margin:26px 0 4px;font-size:19px;font-weight:700;line-height:1.35}
@@ -230,15 +231,15 @@ li::marker{color:var(--or)}
 <main>
   <section class="sec" aria-label="Le carton">
     <div class="carton">
-      <p>Le Directeur Albrizzi et les trois Compagnies de la lagune ont l’honneur de vous convier au bal du Nouvel An, au palais Lucia.</p>
-      <p class="quand">Jeudi 31&nbsp;décembre 2026<br>à 20&nbsp;heures</p>
+      <p>Philippe Albrizzi et les trois Compagnies de la lagune ont l’honneur de vous convier au bal du Nouvel An, au palais Lucia.</p>
+      <p class="quand">Jeudi 31&nbsp;décembre 2026<br>à 19&nbsp;heures</p>
       <p class="tenue">Tenue de soirée. Masque de rigueur.</p>
     </div>
   </section>
 
   <section class="sec" aria-labelledby="t-juillet">
     <h2 id="t-juillet">Il y a six mois</h2>
-    <p>La nuit de la fête du Rédempteur, Lucia, la femme du Directeur, s’est noyée dans la cave du palais. L’enquête a conclu à un accident.</p>
+    <p>La nuit de la fête du Rédempteur, Lucia, la femme de Philippe Albrizzi, directeur du palais, s’est noyée dans la cave. L’enquête a conclu à un accident.</p>
     <p>Ce soir-là, les trois Compagnies donnaient leur gala d’été. Ce 31&nbsp;décembre, pour la première fois depuis, elles reviennent toutes au palais. Chacune garde un secret.</p>
     <p class="devise">L’eau, elle, n’oublie rien.</p>
   </section>
@@ -246,7 +247,7 @@ li::marker{color:var(--or)}
   <section class="sec" aria-labelledby="t-pratique">
     <h2 id="t-pratique">En pratique</h2>
     <ul>
-      <li>Le jeudi 31&nbsp;décembre à 20&nbsp;h, chez Renaud et Barbara.</li>
+      <li>Le jeudi 31&nbsp;décembre à 19&nbsp;h, chez Renaud et Barbara.</li>
       <li>Viens en tenue de soirée et masqué. À ton arrivée, tu recevras le ruban de ta Compagnie, à porter toute la soirée.</li>
       <li>Un buffet dînatoire accompagne le jeu. La partie se termine vers minuit, pour trinquer à la nouvelle année.</li>
     </ul>
@@ -256,7 +257,7 @@ li::marker{color:var(--or)}
     <h2 id="t-fiche">Ta fiche</h2>
     <p>Dans les prochains jours, chacun recevra un lien à son seul nom&nbsp;: sa fiche de personnage.</p>
     <p class="prive">Elle est à toi seul. Ne la montre à personne, pas même à ton conjoint ou à ta conjointe. Elle sera complétée avant la soirée, sur ce même lien.</p>
-    <p class="signe">Pour le Directeur et les trois Compagnies,<br>le Maire</p>
+    <p class="signe">Pour Philippe Albrizzi et les trois Compagnies,<br>Renaud, le Maire</p>
   </section>
 </main>
 </body>
