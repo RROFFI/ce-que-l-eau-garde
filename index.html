@@ -180,6 +180,26 @@ li::marker{color:var(--or)}
 .bloc--secret h3{margin-top:0;color:var(--grenat)}
 .bloc--conseil{margin-top:30px;padding:13px 16px 2px;background:rgba(23,37,45,.07)}
 .bloc--conseil h3{margin-top:0}
+/* Mise à jour du 27, en tête de page */
+.maj .nouveau{display:inline-block;margin:0 0 14px;padding:1px 11px;border:1px solid var(--or);border-radius:999px;font-size:15px;font-style:italic;color:var(--or)}
+.maj h3{margin:30px 0 6px;font-size:19px;font-weight:700;line-height:1.35;color:var(--ivoire)}
+.maj blockquote{margin:18px 6px 8px;padding:28px 24px;background:#efe4cb;color:#2b2318;font-style:italic;font-size:23px;line-height:1.45;
+  transform:rotate(.7deg);box-shadow:0 20px 44px -24px rgba(0,0,0,.95)}
+.maj blockquote p{margin:0}
+/* Dans la fiche : la mise à jour et les deux codes */
+.depuis{display:flex;align-items:center;gap:12px;margin:42px 0 8px;font-style:italic;font-size:16px;color:var(--or-sombre)}
+.depuis::before,.depuis::after{content:"";flex:1;height:1px;background:rgba(156,120,51,.55)}
+.verrou{margin:34px 0 0;padding:20px 18px 18px;border:1px solid rgba(156,120,51,.7);border-radius:3px}
+.verrou>h3{margin:0 0 4px;font-size:19px;font-weight:700;line-height:1.35}
+.verrou .aide{margin:0 0 12px;font-style:italic;font-size:17px;color:var(--encre-douce)}
+.verrou form{display:flex;flex-wrap:wrap;gap:8px}
+.verrou input{flex:1 1 9rem;min-width:0;padding:10px 12px;border:1px solid var(--encre-douce);border-radius:2px;background:#fff;color:var(--encre);
+  font:inherit;font-size:19px;letter-spacing:.12em;text-transform:uppercase}
+.verrou button{padding:10px 20px;border:1px solid var(--encre);border-radius:2px;background:var(--encre);color:var(--ivoire);font:inherit;font-size:17px;cursor:pointer}
+.verrou-msg{margin:8px 0 0;min-height:1.2em;font-style:italic;font-size:16px;color:var(--grenat)}
+.verrou-msg:empty{margin:0}
+.verrou.ouvert{border-color:var(--or-sombre);background:rgba(255,255,255,.28)}
+.verrou-contenu .bloc:first-child h3{margin-top:10px}
 .note-maj{margin:30px 0 0;padding:15px 18px;border:1px solid rgba(156,120,51,.7);text-align:center;font-style:italic}
 .note-maj p{margin:0}
 

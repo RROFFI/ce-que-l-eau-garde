@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F2340">
+<title>Le Lion du palais</title>
+<style>
+@font-face{font-family:"Andika";font-weight:400;src:url(fonts/andika-400.woff2) format("woff2")}
+@font-face{font-family:"Andika";font-weight:700;src:url(fonts/andika-700.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:600;src:url(fonts/fredoka-600.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:700;src:url(fonts/fredoka-700.woff2) format("woff2")}
+:root{--nuit:#0F2340;--nuit-2:#18325A;--or:#F5B300;--bleu:#4CB8E8;--ivoire:#FFF8E8;--encre:#1D2B44;--vert:#2E9E5B;--rouge:#D7263D}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--nuit);color:var(--ivoire);font-family:"Andika",system-ui,sans-serif}
+body{padding:max(18px,env(safe-area-inset-top)) 18px 28px;-webkit-user-select:none;user-select:none}
+main{max-width:1100px;margin:0 auto}
+h1{margin:0;font-family:"Fredoka",sans-serif;font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.05}
+.tete{display:flex;align-items:center;gap:18px;margin:4px 0 18px}
+.tete img{width:86px;height:86px;flex:none}
+.tete .badges{display:flex;gap:6px}
+.tete .badges img{width:70px;height:70px}
+.sous{margin:6px 0 0;font-size:clamp(18px,2.6vw,23px);color:#C9D6EA}
+.cases{display:flex;justify-content:center;gap:clamp(12px,3vw,26px);margin:8px 0 20px}
+.case{width:clamp(92px,15vw,128px);height:clamp(92px,15vw,128px);border-radius:50%;background:var(--nuit-2);border:4px dashed #4D6A94;display:grid;place-items:center}
+.case img{width:70%;height:70%}
+.case.pleine{background:#fff;border:4px solid var(--or)}
+.juste .case{border-color:var(--vert);box-shadow:0 0 0 6px rgba(46,158,91,.35)}
+.faux .cases{animation:secoue .5s}
+@keyframes secoue{0%,100%{transform:none}20%,60%{transform:translateX(-14px)}40%,80%{transform:translateX(14px)}}
+.clavier{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.clavier button{appearance:none;border:0;border-radius:22px;background:#fff;color:var(--encre);padding:14px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;
+  font:600 19px/1.1 "Fredoka",sans-serif;cursor:pointer;min-height:136px;box-shadow:0 6px 0 #C9D2DF}
+.clavier button img{width:78px;height:78px}
+.clavier button:active{transform:translateY(4px);box-shadow:0 2px 0 #C9D2DF}
+.clavier button.pris{opacity:.35}
+.actions{display:flex;justify-content:center;gap:14px;margin:20px 0 0}
+.bouton{appearance:none;border:3px solid var(--ivoire);border-radius:999px;background:transparent;color:var(--ivoire);font:600 21px/1 "Fredoka",sans-serif;padding:15px 30px;cursor:pointer}
+.bouton.plein{background:var(--or);border-color:var(--or);color:var(--encre)}
+.reussite{display:none;margin:10px 0 0;padding:22px;border-radius:26px;background:#fff;color:var(--encre);text-align:center}
+.juste .reussite{display:block;animation:monte .6s ease-out}
+.juste .clavier,.juste .actions.effacer{display:none}
+@keyframes monte{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.reussite img.lieu{width:min(300px,60vw);height:auto}
+.reussite .ouvert{width:64px;height:64px}
+.reussite p.lieu{margin:12px 0 16px;font:700 clamp(26px,4vw,36px)/1.2 "Fredoka",sans-serif}
+.reussite .dit{margin:0 auto 16px;max-width:42rem;font-size:18px;line-height:1.5;color:#4A5568}
+.reussite .bouton{border-color:var(--encre);color:var(--encre)}
+.ecoute{text-align:center}
+.gros{width:min(260px,58vw);height:min(260px,58vw);border-radius:50%;border:0;background:var(--or);display:grid;place-items:center;margin:16px auto 10px;cursor:pointer;box-shadow:0 10px 0 #B98500}
+.gros:active{transform:translateY(6px);box-shadow:0 4px 0 #B98500}
+.gros.dauphins{background:var(--bleu);box-shadow:0 10px 0 #2B8AB8}
+.gros img{width:52%;height:52%}
+.choix{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin:22px 0}
+.choix div{width:clamp(110px,18vw,150px);height:clamp(110px,18vw,150px);border-radius:26px;background:#fff;display:grid;place-items:center}
+.choix img{width:72%;height:72%}
+.transcription{max-width:44rem;margin:18px auto 0;font-size:17px;line-height:1.5;color:#AFC0D8}
+.menu a{display:block;padding:14px 18px;margin:8px 0;border-radius:14px;background:var(--nuit-2);color:var(--ivoire);text-decoration:none;font-size:19px}
+.menu h2{font:600 22px "Fredoka",sans-serif;margin:24px 0 6px;color:var(--or)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const D = {"symboles": {"soleil": ["le soleil", "#F28C28"], "lune": ["la lune", "#E3B505"], "etoile": ["l’étoile", "#F5B300"], "coeur": ["le cœur", "#E23D3D"], "couronne": ["la couronne", "#D99A00"], "cle": ["la clé", "#4A6FA5"], "poisson": ["le poisson", "#1E9FB0"], "masque": ["le masque", "#7B4BB7"], "ancre": ["l’ancre", "#1D3557"], "plume": ["la plume", "#3BA55C"], "cloche": ["la cloche", "#C9822B"], "bateau": ["le bateau", "#2B6CB0"]}, "ordre": ["soleil", "lune", "etoile", "coeur", "couronne", "cle", "poisson", "masque", "ancre", "plume", "cloche", "bateau"], "cadenas": {"lions-1": {"equipe": "lions", "titre": "Lettre 1 des Lions", "reponse": ["cle", "lune", "soleil"], "ok": "sons/ok-lions-1.mp3", "non": "sons/non-lion.mp3", "lieu": "Dans le frigo", "image": "img/lieu-frigo.svg", "dit": "Bravo, les Lions ! Votre deuxième lettre a très froid : elle vous attend dans le frigo. Allez-y à pas de lion… mais sans courir !"}, "lions-2": {"equipe": "lions", "titre": "Lettre 2 des Lions", "reponse": ["etoile", "cloche", "masque"], "ok": "sons/ok-lions-2.mp3", "non": "sons/non-lion.mp3", "lieu": "Sur la troisième marche de l’escalier", "image": "img/lieu-escalier.svg", "dit": "Magnifique ! Votre troisième lettre vous attend sur l’escalier. Comptez les marches : une, deux, trois… Elle est sur la troisième ! Et n’oubliez pas : le décodeur que vous avez trouvé est pour les Dauphins. Portez-le-leur vite !"}, "lions-3": {"equipe": "lions", "titre": "Lettre 3 des Lions", "reponse": ["ancre", "plume", "poisson"], "ok": "sons/ok-lions-3.mp3", "non": "sons/non-lion.mp3", "lieu": "Votre symbole secret : le cœur. Allez voir le Maire avec les Dauphins.", "image": "img/lieu-coeur.svg", "dit": "Bravo, les Lions : vous avez résolu mes neuf énigmes ! Voici mon symbole secret : le cœur. Retenez-le bien ! Maintenant, retrouvez les Dauphins, et allez tous ensemble voir le Maire : c’est lui qui garde le Grand Cadenas."}, "dauphins-1": {"equipe": "dauphins", "titre": "Lettre 1 des Dauphins", "reponse": ["poisson", "lune", "coeur"], "ok": "sons/ok-dauphins-1.mp3", "non": "sons/non-dauphine.mp3", "lieu": "Sous la table du dîner", "image": "img/lieu-table.svg", "dit": "Bravo, les Dauphins ! Votre deuxième lettre se cache sous la table du dîner. Faites attention aux pieds des grands !"}, "dauphins-2": {"equipe": "dauphins", "titre": "Lettre 2 des Dauphins", "reponse": ["bateau", "cle", "cloche"], "ok": "sons/ok-dauphins-2.mp3", "non": "sons/non-dauphine.mp3", "lieu": "Accrochée en bas du sapin", "image": "img/lieu-sapin.svg", "dit": "Super ! Votre troisième lettre est accrochée au sapin, tout en bas. Gabriella, c’est toi qui vas la trouver ! Et n’oubliez pas : le décodeur que vous avez trouvé est pour les Lions. Portez-le-leur vite !"}, "dauphins-3": {"equipe": "dauphins", "titre": "Lettre 3 des Dauphins", "reponse": ["masque", "plume", "etoile"], "ok": "sons/ok-dauphins-3.mp3", "non": "sons/non-dauphine.mp3", "lieu": "Votre symbole secret : l’ancre. Allez voir le Maire avec les Lions.", "image": "img/lieu-ancre.svg", "dit": "Bravo, les Dauphins : vous avez résolu mes neuf énigmes ! Voici mon symbole secret : l’ancre. Retenez-la bien ! Maintenant, retrouvez les Lions, et allez tous ensemble voir le Maire : c’est lui qui garde le Grand Cadenas."}, "grand": {"equipe": null, "titre": "Le Grand Cadenas", "reponse": ["coeur", "ancre", "soleil"], "ok": "sons/ok-grand.mp3", "non": "sons/non-lion.mp3", "lieu": "Le trésor est dans la pièce de la couronne : regardez la carte du palais !", "image": "img/lieu-couronne.svg", "dit": "Vous êtes bien tous les six ? Alors écoutez-moi bien… Le trésor du Lion est caché dans la pièce de la couronne ! Regardez votre carte du palais… et allez-y tous ensemble. Bravo, les explorateurs !"}}, "ecoute": {"mayeul-1": {"equipe": "lions", "enfant": "Mayeul", "son": "sons/ecoute-mayeul-1.mp3", "texte": "Mayeul, c’est à toi ! Écoute bien ma devinette. Je suis tout rond et tout jaune. Je brille dans le ciel pendant la journée, et je réchauffe tout le monde. Qui suis-je ? Montre le bon dessin sur ta feuille !", "choix": ["lune", "coeur", "soleil", "etoile"], "lettre": 1}, "gabriella-1": {"equipe": "dauphins", "enfant": "Gabriella", "son": "sons/ecoute-gabriella-1.mp3", "texte": "Gabriella, c’est à toi ! Sur ta feuille, montre-moi le cœur. Le cœur tout rouge, comme un bisou !", "choix": ["poisson", "coeur", "etoile"], "lettre": 1}, "gabriella-2": {"equipe": "dauphins", "enfant": "Gabriella", "son": "sons/ecoute-gabriella-2.mp3", "texte": "Gabriella, écoute bien ! Ding, dong ! Ding, dong ! Quel dessin fait ce bruit-là ? Montre-le sur ta feuille !", "choix": ["lune", "cloche", "poisson"], "lettre": 2}, "gabriella-3": {"equipe": "dauphins", "enfant": "Gabriella", "son": "sons/ecoute-gabriella-3.mp3", "texte": "Gabriella, regarde le sapin, tout en haut. Ce qui brille là-haut, comme dans le ciel la nuit… qu’est-ce que c’est ? Montre-le sur ta feuille !", "choix": ["coeur", "cloche", "etoile"], "lettre": 3}}, "accueil": "Bonjour les enfants ! Je suis le Lion du palais. Et voici mon amie, la Dauphine de la lagune. Bonjour, bonjour ! Ce soir, pendant que les grands font la fête, j’ai caché mon trésor dans la maison. Pour le trouver, il faudra résoudre mes énigmes. Dans chaque lettre, il y a trois énigmes : une pour chacun. Chaque réponse est un symbole. Quand vous avez vos trois symboles, revenez ici, scannez le code de votre lettre, et touchez vos trois symboles. Si c’est juste, je vous dirai où trouver la lettre suivante. Et n’oubliez pas : les Lions et les Dauphins doivent s’entraider. Bonne chasse !", "equipes": {"lions": {"nom": "Les Lions", "membres": ["Roxane", "Giulia", "Mayeul"], "vif": "#F5B300", "fonce": "#A35F00"}, "dauphins": {"nom": "Les Dauphins", "membres": ["Axelle", "Victoire", "Gabriella"], "vif": "#4CB8E8", "fonce": "#0B5F95"}}};
+const app = document.getElementById("app");
+const sons = {};
+function son(src) { if (!sons[src]) { const a = new Audio(src); a.preload = "auto"; sons[src] = a; } return sons[src]; }
+function joue(src) {
+  Object.values(sons).forEach(function (a) { try { a.pause(); } catch (e) {} });
+  const a = son(src); try { a.currentTime = 0; } catch (e) {}
+  const p = a.play(); if (p && p.catch) p.catch(function () {});
+}
+let reveil = null;
+function eveille() { try { if ("wakeLock" in navigator && !reveil) navigator.wakeLock.request("screen").then(function (w) { reveil = w; w.addEventListener("release", function () { reveil = null; }); }).catch(function () {}); } catch (e) {} }
+document.addEventListener("pointerdown", eveille);
+document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") reveil = null; });
+const img = (s) => "img/sym-" + s + ".svg";
+const nom = (s) => D.symboles[s][0];
+function badges(eq) {
+  if (!eq) return '<div class="badges"><img src="img/badge-lions.svg" alt=""><img src="img/badge-dauphins.svg" alt=""></div>';
+  return '<img src="img/badge-' + eq + '.svg" alt="">';
+}
+
+function cadenas(id) {
+  const c = D.cadenas[id];
+  let pris = [], fini = false;
+  son(c.ok); son(c.non);
+  app.className = "";
+  app.innerHTML =
+    '<div class="tete">' + badges(c.equipe) + '<div><h1>' + c.titre + '</h1><p class="sous">' +
+    (c.equipe ? "Touchez vos trois symboles, un par énigme." : "Le symbole secret des Lions, celui des Dauphins, et la réponse de l’énigme des six.") + '</p></div></div>' +
+    '<div class="cases">' + [0, 1, 2].map(function () { return '<div class="case"></div>'; }).join("") + '</div>' +
+    '<div class="clavier">' + D.ordre.map(function (s) { return '<button type="button" data-s="' + s + '"><img src="' + img(s) + '" alt=""><span>' + nom(s) + '</span></button>'; }).join("") + '</div>' +
+    '<div class="actions effacer"><button class="bouton" type="button" id="effacer">Effacer</button></div>' +
+    '<div class="reussite"><img class="ouvert" src="img/ic-cadenas-ouvert.svg" alt=""><p class="lieu">' + c.lieu + '</p><img class="lieu" src="' + c.image + '" alt=""><p class="dit">' + c.dit + '</p><button class="bouton" type="button" id="reecouter">Réécouter</button></div>';
+  const cases = app.querySelectorAll(".case");
+  function maj() {
+    cases.forEach(function (el, i) {
+      const s = pris[i];
+      el.className = "case" + (s ? " pleine" : "");
+      el.innerHTML = s ? '<img src="' + img(s) + '" alt="' + nom(s) + '">' : "";
+    });
+    app.querySelectorAll(".clavier button").forEach(function (b) { b.classList.toggle("pris", pris.indexOf(b.dataset.s) >= 0); });
+  }
+  function verifie() {
+    const juste = pris.slice().sort().join() === c.reponse.slice().sort().join();
+    if (juste) {
+      fini = true; app.classList.add("juste"); joue(c.ok);
+      setTimeout(function () { app.querySelector(".reussite").scrollIntoView({ behavior: "smooth", block: "start" }); }, 300);
+    } else {
+      joue(c.non); app.classList.add("faux");
+      setTimeout(function () { app.classList.remove("faux"); pris = []; maj(); }, 1600);
+    }
+  }
+  app.querySelectorAll(".clavier button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (fini || pris.length >= 3 || pris.indexOf(b.dataset.s) >= 0) return;
+      pris.push(b.dataset.s); maj();
+      if (pris.length === 3) verifie();
+    });
+  });
+  app.querySelector("#effacer").addEventListener("click", function () { if (!fini) { pris = []; maj(); } });
+  app.querySelector("#reecouter").addEventListener("click", function () { joue(c.ok); });
+}
+
+function ecoute(id) {
+  const e = D.ecoute[id];
+  son(e.son);
+  app.className = "ecoute";
+  app.innerHTML =
+    '<div class="tete" style="justify-content:center">' + badges(e.equipe) + '<div style="text-align:left"><h1>' + e.enfant + ', écoute bien !</h1><p class="sous">Lettre ' + e.lettre + ' des ' + D.equipes[e.equipe].nom.replace("Les ", "") + '</p></div></div>' +
+    '<button class="gros ' + e.equipe + '" type="button" id="jouer" aria-label="Écouter la devinette"><img src="img/ic-oreille.svg" alt=""></button>' +
+    '<p class="sous">Touche le rond pour écouter. Tu peux réécouter autant de fois que tu veux.</p>' +
+    '<div class="choix">' + e.choix.map(function (s) { return '<div><img src="' + img(s) + '" alt="' + nom(s) + '"></div>'; }).join("") + '</div>' +
+    '<p class="transcription">' + e.texte + '</p>';
+  app.querySelector("#jouer").addEventListener("click", function () { joue(e.son); });
+}
+
+function accueil() {
+  son("sons/accueil.mp3");
+  app.className = "ecoute";
+  app.innerHTML =
+    '<div class="tete" style="justify-content:center">' + badges(null) + '<div style="text-align:left"><h1>Le Lion du palais</h1><p class="sous">et la Dauphine de la lagune</p></div></div>' +
+    '<button class="gros" type="button" id="jouer" aria-label="Écouter le Lion"><img src="img/ic-oreille.svg" alt=""></button>' +
+    '<p class="sous">Touchez le rond pour écouter le Lion.</p><p class="transcription">' + D.accueil + '</p>';
+  app.querySelector("#jouer").addEventListener("click", function () { joue("sons/accueil.mp3"); });
+}
+
+function menu() {
+  app.className = "menu";
+  let h = '<div class="tete">' + badges(null) + '<div><h1>Le Lion du palais</h1><p class="sous">Toutes les pages de la chasse, pour les essayer avant la soirée.</p></div></div>';
+  h += '<h2>Accueil</h2><a href="#accueil">Le Lion se présente</a><h2>Cadenas</h2>';
+  Object.keys(D.cadenas).forEach(function (k) { h += '<a href="#cadenas-' + k + '">' + D.cadenas[k].titre + '</a>'; });
+  h += '<h2>Devinettes à écouter</h2>';
+  Object.keys(D.ecoute).forEach(function (k) { const e = D.ecoute[k]; h += '<a href="#ecoute-' + k + '">' + e.enfant + ', lettre ' + e.lettre + '</a>'; });
+  app.innerHTML = h;
+}
+
+function route() {
+  const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+  window.scrollTo(0, 0);
+  if (h.indexOf("cadenas-") === 0 && D.cadenas[h.slice(8)]) return cadenas(h.slice(8));
+  if (h.indexOf("ecoute-") === 0 && D.ecoute[h.slice(7)]) return ecoute(h.slice(7));
+  if (h === "accueil") return accueil();
+  menu();
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
