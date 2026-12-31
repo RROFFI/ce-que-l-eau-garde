@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000511">
+<title>L'Inquisiteur</title>
+<link rel="preload" href="../fonts/cardo-400i.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Cardo";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/cardo-400.woff2) format("woff2")}
+@font-face{font-family:"Cardo";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/cardo-400i.woff2) format("woff2")}
+@font-face{font-family:"Cardo";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/cardo-700.woff2) format("woff2")}
+:root{
+  --nuit:#050c10;
+  --ecume:#dfe7e9;--ecume-douce:#9fb0b6;--ivoire:#f3eee2;
+  --or:#d8b36a;--or-sombre:#9c7833;
+  --azzurra:#e6ecee;--azzurra-2:#d5dfe3;
+  --encre:#17252d;--encre-douce:#4a5b63;
+  --grenat:#8f2534;--sceau:#7a2531;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--nuit);color:var(--ecume);
+  font-family:"Cardo",Georgia,"Times New Roman",serif;font-size:19px;line-height:1.62;
+  -webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* Le palais, filmé de nuit */
+.hero{position:relative;width:100%;aspect-ratio:768/1344;max-height:100vh;max-height:100svh;overflow:hidden;
+  background:#000511 url(../img/palais-portrait.jpg) center/cover no-repeat}
+.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.film.joue{opacity:1}
+.film::-webkit-media-controls,.film::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.hero::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:30%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,12,16,0),rgba(5,12,16,.72) 62%,var(--nuit))}
+.hero-texte{position:absolute;z-index:2;left:0;right:0;top:0;padding:clamp(22px,5vh,52px) 20px 0;text-align:center}
+.lieu{margin:0;font-style:italic;font-size:17px;color:var(--ecume-douce)}
+h1{margin:.08em 0 .14em;font-weight:400;font-style:italic;font-size:clamp(40px,11.4vw,64px);line-height:1;letter-spacing:-.012em;
+  color:var(--ivoire);text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.pour{min-height:1.6em;margin:0;font-style:italic;font-size:19px;color:var(--or)}
+@media (min-aspect-ratio:1/1){
+  .hero{aspect-ratio:1344/768;background-image:url(../img/palais-paysage.jpg)}
+  .hero::after{height:58%;background:linear-gradient(180deg,rgba(5,12,16,0),rgba(5,12,16,.66) 48%,var(--nuit))}
+  .hero-texte{top:auto;bottom:0;padding:0 24px clamp(24px,6vh,64px)}
+  h1{font-size:clamp(50px,6.6vw,100px)}
+  .lieu{font-size:19px}
+  .pour{font-size:22px}
+}
+
+.chargement{max-width:30rem;margin:0 auto;padding:30px 24px 90px;text-align:center;font-style:italic;color:var(--ecume-douce)}
+.chargement.erreur{color:var(--ecume)}
+.chargement strong{font-style:normal}
+
+/* Sections */
+.sec{max-width:36rem;margin:0 auto;padding:60px 20px 0}
+.sec>h2,.feuille h2{margin:0 0 22px;font-weight:400;font-style:italic;font-size:32px;line-height:1.12;color:var(--ivoire)}
+.sec>h2::after,.feuille h2::after{content:"";display:block;width:46px;height:1px;margin-top:12px;background:var(--or)}
+.intro{margin:-6px 0 0;color:var(--ecume-douce)}
+.apres .intro{margin-bottom:22px}
+p{margin:0 0 .85em}
+ul{margin:.3em 0 1em;padding-left:1.15em}
+li{margin:.45em 0}
+li::marker{color:var(--or)}
+
+/* Le mot du président */
+.lettre{margin:4px 2px 0;padding:36px 26px 34px;color:var(--encre);
+  background:linear-gradient(180deg,var(--azzurra),var(--azzurra-2));transform:rotate(-.6deg);
+  clip-path:polygon(0 1.1%,7% 0,14% .9%,22% .1%,31% 1%,39% .2%,48% 1%,56% 0,65% .8%,73% .1%,82% 1%,91% .2%,100% .8%,99.5% 34%,100% 67%,99.6% 99.2%,90% 100%,81% 99.2%,72% 100%,63% 99.3%,54% 100%,45% 99.1%,36% 99.9%,27% 99.1%,18% 100%,9% 99.2%,0 100%,.5% 66%,0 33%)}
+.lettre p{margin:0 0 .95em}
+.lettre .salut{font-style:italic}
+.signe-bloc{margin-top:1.3em}
+.signe-pied{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:.35em}
+.lettre .signature{margin:0;font-family:"Italianno","Snell Roundhand",cursive;font-size:clamp(40px,12vw,52px);line-height:.95;color:#3b2a12}
+.lettre .qualite{margin:0;font-size:15px;line-height:1.4;font-style:italic;color:var(--encre-douce)}
+.signe-pied .sceau{width:60px;height:60px;font-size:23px}
+
+/* Juillet */
+.date{float:left;margin:4px 18px 4px 0;text-align:center;color:var(--or);font-style:italic;line-height:.86}
+.date .jour{display:block;font-size:88px;letter-spacing:-.03em}
+.date .mois{display:block;margin-top:4px;font-size:21px}
+.recit::after{content:"";display:table;clear:both}
+.recit .rumeur{clear:both;margin-top:1.3em;padding-left:15px;border-left:1px solid var(--or);font-style:italic;color:var(--ecume-douce)}
+
+/* Les invités */
+.groupe{margin:36px 0 0}
+.groupe-tete{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(216,179,106,.3)}
+.embleme{width:34px;height:34px;color:var(--cl)}
+.groupe-nom{margin:0;font-size:23px;font-weight:400;line-height:1.15;font-style:italic;color:var(--ivoire)}
+.groupe-desc{margin:2px 0 0;font-size:15px;line-height:1.4;color:var(--ecume-douce)}
+.liste{list-style:none;margin:0;padding:0}
+.invite{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;margin:0;padding:15px 0;border-bottom:1px solid rgba(216,179,106,.12)}
+.invite:last-child{border-bottom:0}
+.invite .sceau{width:46px;height:46px;font-size:18px;margin-top:1px}
+.invite .nom{margin:0;font-size:21px;line-height:1.25;font-style:italic;color:var(--ivoire)}
+.invite .joueur{margin-left:8px;font-size:16px;color:var(--or)}
+.invite .role{margin:3px 0 0;font-size:16px;line-height:1.45;color:var(--ecume-douce)}
+.invite.toi{margin:0 -12px;padding:15px 12px;border-radius:2px;border-bottom-color:transparent;
+  background:linear-gradient(90deg,rgba(216,179,106,.16),rgba(216,179,106,.02))}
+.cartes{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px 14px}
+.carte{margin:0}
+.portrait{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:#0b1a21;box-shadow:inset 0 0 0 1px rgba(216,179,106,.2)}
+.portrait::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c)}
+.portrait .sceau{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;font-size:25px}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.portrait img.chargee{opacity:1}
+.carte .nom{margin:9px 0 0;font-size:20px;line-height:1.15;font-style:italic;color:var(--ivoire)}
+.carte .joueur{margin:1px 0 0;font-size:15px;color:var(--or)}
+.carte .role{margin:5px 0 0;font-size:15px;line-height:1.4;color:var(--ecume-douce)}
+.carte.toi .portrait{box-shadow:inset 0 0 0 2px var(--or)}
+
+/* Le pli à briser */
+.pli-section{text-align:center}
+.pli-section>h2::after{margin-left:auto;margin-right:auto}
+.consigne{max-width:25rem;margin:0 auto 34px;font-style:italic;color:var(--ecume-douce)}
+.enveloppe{position:relative;width:min(300px,84%);aspect-ratio:3/2;margin:0 auto;perspective:900px;transition:transform .8s cubic-bezier(.45,.05,.2,1) .25s}
+.enveloppe.ouverte{transform:translateY(62%)}
+.enveloppe .dos{position:absolute;inset:0;border-radius:3px;background:linear-gradient(180deg,#dbe4e8,#c3d0d6);box-shadow:0 30px 50px -24px rgba(0,0,0,.9)}
+.enveloppe .bas{position:absolute;inset:0;border-radius:3px;background:linear-gradient(0deg,#c1ced4,#cfdbe0);clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%)}
+.enveloppe .rabat{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:50% 0;
+  background:linear-gradient(180deg,#d3dee2,#b3c3ca);clip-path:polygon(0 0,100% 0,50% 100%);
+  transition:transform .8s cubic-bezier(.45,.05,.2,1) .25s}
+.enveloppe .cachet{position:absolute;left:50%;top:62%;width:66px;height:66px;margin:-33px 0 0 -33px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.32))}
+.cachet .sceau{position:absolute;inset:0;width:auto;height:auto;font-size:26px;box-shadow:inset 0 -5px 9px rgba(0,0,0,.32),inset 0 3px 6px rgba(255,255,255,.16)}
+.cachet .g{clip-path:polygon(0 0,55% 0,47% 46%,53% 58%,45% 100%,0 100%)}
+.cachet .d{clip-path:polygon(55% 0,100% 0,100% 100%,45% 100%,53% 58%,47% 46%)}
+.briser{appearance:none;cursor:pointer;margin:34px 0 0;padding:13px 30px;border:1px solid rgba(216,179,106,.75);border-radius:2px;
+  background:transparent;color:var(--ivoire);font:inherit;font-size:19px}
+.briser:hover{background:rgba(216,179,106,.1)}
+.briser:disabled{opacity:0;pointer-events:none;transition:opacity .3s}
+.ouverte .cachet .g{transform:translate(-18px,8px) rotate(-12deg);opacity:0}
+.ouverte .cachet .d{transform:translate(18px,6px) rotate(10deg);opacity:0}
+.ouverte .rabat{transform:rotateX(178deg)}
+@media (prefers-reduced-motion:no-preference){
+  .cachet .g,.cachet .d{transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .45s ease .05s}
+  .secret:not([hidden]) .feuille{animation:sortie .8s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes sortie{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}
+
+/* Le sceau de cire */
+.sceau{--c:var(--sceau);position:relative;display:grid;place-items:center;width:72px;height:72px;flex:none;
+  border-radius:48% 52% 50% 50%/53% 47% 53% 47%;
+  background:radial-gradient(circle at 33% 28%,rgba(255,255,255,.34),rgba(255,255,255,0) 36%),
+    radial-gradient(circle at 50% 55%,var(--c) 0 56%,color-mix(in srgb,var(--c) 60%,#000) 100%);
+  box-shadow:inset 0 -5px 9px rgba(0,0,0,.32),inset 0 3px 6px rgba(255,255,255,.16),0 6px 14px rgba(0,0,0,.35);
+  color:rgba(255,255,255,.88);font-style:italic;font-size:34px;line-height:1;
+  text-shadow:0 -1px 0 rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.12)}
+.sceau::before{content:"";position:absolute;inset:10%;border-radius:50%;border:1.5px solid rgba(255,255,255,.2)}
+.sceau span{position:relative;transform:translateY(-1px);letter-spacing:-.03em}
+
+/* Ce que sait le personnage */
+.secret{padding:0}
+.feuille{max-width:37rem;margin:44px 12px 0;padding:34px 22px 38px;color:var(--encre);border-radius:3px;
+  background:linear-gradient(180deg,var(--azzurra),var(--azzurra-2));box-shadow:0 44px 80px -42px rgba(0,0,0,.95)}
+@media (min-width:640px){.feuille{margin:48px auto 0;padding:54px 56px 56px}}
+.feuille h2{color:var(--encre)}
+.feuille h2::after{background:var(--or-sombre)}
+.identite{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:0 0 30px}
+.medaillon{position:relative;width:76px;height:76px;border-radius:50%;overflow:hidden}
+.medaillon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.medaillon img.chargee{opacity:1}
+.medaillon .sceau{width:100%;height:100%;font-size:30px;box-shadow:inset 0 -5px 9px rgba(0,0,0,.32),inset 0 3px 6px rgba(255,255,255,.16)}
+.identite .nom{margin:0;font-size:30px;line-height:1.08;font-style:italic}
+.identite .joue{margin:3px 0 0;font-size:16px;line-height:1.4;color:var(--encre-douce)}
+.identite .ruban{display:flex;align-items:center;gap:9px;margin:6px 0 0;font-size:16px;color:var(--encre-douce)}
+.ruban svg{width:34px;height:11px;flex:none}
+.bloc h3{margin:26px 0 4px;font-size:19px;font-weight:700;line-height:1.35}
+.bloc:first-of-type h3{margin-top:0}
+.bloc--secret{margin-top:30px;padding:2px 0 2px 15px;border-left:2px solid var(--grenat)}
+.bloc--secret h3{margin-top:0;color:var(--grenat)}
+.bloc--conseil{margin-top:30px;padding:13px 16px 2px;background:rgba(23,37,45,.07)}
+.bloc--conseil h3{margin-top:0}
+/* Mise à jour du 27, en tête de page */
+.maj .nouveau{display:inline-block;margin:0 0 14px;padding:1px 11px;border:1px solid var(--or);border-radius:999px;font-size:15px;font-style:italic;color:var(--or)}
+.maj h3{margin:30px 0 6px;font-size:19px;font-weight:700;line-height:1.35;color:var(--ivoire)}
+.maj blockquote{margin:18px 6px 8px;padding:28px 24px;background:#efe4cb;color:#2b2318;font-style:italic;font-size:23px;line-height:1.45;
+  transform:rotate(.7deg);box-shadow:0 20px 44px -24px rgba(0,0,0,.95)}
+.maj blockquote p{margin:0}
+/* Dans la fiche : la mise à jour et les deux codes */
+.depuis{display:flex;align-items:center;gap:12px;margin:42px 0 8px;font-style:italic;font-size:16px;color:var(--or-sombre)}
+.depuis::before,.depuis::after{content:"";flex:1;height:1px;background:rgba(156,120,51,.55)}
+.verrou{margin:34px 0 0;padding:20px 18px 18px;border:1px solid rgba(156,120,51,.7);border-radius:3px}
+.verrou>h3{margin:0 0 4px;font-size:19px;font-weight:700;line-height:1.35}
+.verrou .aide{margin:0 0 12px;font-style:italic;font-size:17px;color:var(--encre-douce)}
+.verrou form{display:flex;flex-wrap:wrap;gap:8px}
+.verrou input{flex:1 1 9rem;min-width:0;padding:10px 12px;border:1px solid var(--encre-douce);border-radius:2px;background:#fff;color:var(--encre);
+  font:inherit;font-size:19px;letter-spacing:.12em;text-transform:uppercase}
+.verrou button{padding:10px 20px;border:1px solid var(--encre);border-radius:2px;background:var(--encre);color:var(--ivoire);font:inherit;font-size:17px;cursor:pointer}
+.verrou-msg{margin:8px 0 0;min-height:1.2em;font-style:italic;font-size:16px;color:var(--grenat)}
+.verrou-msg:empty{margin:0}
+.verrou.ouvert{border-color:var(--or-sombre);background:rgba(255,255,255,.28)}
+.verrou-contenu .bloc:first-child h3{margin-top:10px}
+.note-maj{margin:30px 0 0;padding:15px 18px;border:1px solid rgba(156,120,51,.7);text-align:center;font-style:italic}
+.note-maj p{margin:0}
+
+.pied{max-width:36rem;margin:0 auto;padding:60px 20px 70px;text-align:center;font-style:italic;font-size:16px;color:var(--ecume-douce)}
+.pied p{margin:0 0 .4em}
+
+/* L'invitation */
+.carton{margin:6px 2px 0;padding:30px 22px 26px;text-align:center;color:var(--encre);
+  background:linear-gradient(180deg,var(--azzurra),var(--azzurra-2));
+  border:1px solid var(--or-sombre);outline:1px solid var(--or-sombre);outline-offset:-8px}
+.carton p{margin:0 0 .6em;font-style:italic;font-size:20px;line-height:1.55}
+.carton .quand{margin-top:.9em;font-style:normal}
+.carton .tenue{margin:0;font-size:17px;color:var(--encre-douce)}
+.devise{margin:30px 0 0;text-align:center;font-style:italic;font-size:24px;line-height:1.4;color:var(--or)}
+.prive{padding:2px 0 2px 15px;border-left:2px solid var(--grenat)}
+.signe{margin:46px 0 0;text-align:right;font-style:italic;color:var(--ecume-douce)}
+
+/* La page de l'Inquisiteur : un carnet de poche pour la soirée, lisible dans la pénombre */
+:root{--vin:#6b1f2a;--parchemin:#f4ecdb;--parchemin-2:#e8dbc1}
+.inq{max-width:34rem;margin:0 auto;padding:0 16px 80px}
+.tete{text-align:center;padding:34px 0 10px}
+.tete .masque{width:62px;height:62px;margin:0 auto 10px;color:var(--or)}
+.tete .masque svg{width:100%;height:100%;fill:currentColor}
+.tete h1{margin:0;font-size:clamp(36px,10vw,48px)}
+.tete .pour{margin:6px 0 0;color:var(--or)}
+/* Maintenant : toujours en haut */
+.maintenant{position:sticky;top:0;z-index:5;margin:18px -16px 0;padding:12px 18px 13px;background:rgba(5,12,16,.96);
+  border-bottom:1px solid rgba(216,179,106,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.maintenant .ligne{display:flex;align-items:baseline;gap:14px}
+.horloge{margin:0;font-size:34px;line-height:1;color:var(--ivoire);font-variant-numeric:lining-nums tabular-nums}
+.etape{margin:0;font-size:19px;line-height:1.3;font-style:italic;color:var(--or)}
+.etape strong{color:var(--or);font-weight:400;font-style:italic}
+.suite{margin:6px 0 0;font-size:15px;line-height:1.35;color:var(--ecume-douce)}
+.alerte{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:10px 12px;border:1px solid var(--or);border-radius:3px;background:#3a2a10}
+.alerte p{flex:1;margin:0;font-size:16px;line-height:1.35;color:var(--ivoire)}
+/* Sections */
+.inq h2{margin:46px 0 14px;font-weight:400;font-style:italic;font-size:28px;line-height:1.15;color:var(--ivoire)}
+.inq h2::after{content:"";display:block;width:46px;height:1px;margin-top:10px;background:var(--or)}
+.inq h3{margin:22px 0 4px;font-size:18px;font-weight:700;color:var(--ivoire)}
+.texte p{margin:0 0 .8em}
+/* Les cartes, comme les cartes imprimées */
+.carte{margin:0 0 14px;border-radius:3px;background:linear-gradient(180deg,var(--parchemin),var(--parchemin-2));color:var(--encre);
+  box-shadow:0 18px 40px -26px rgba(0,0,0,.95)}
+.carte .bandeau{display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:3px 3px 0 0;background:var(--vin);color:#f6ead2}
+.carte .bandeau svg{width:28px;height:28px;flex:none;fill:currentColor}
+.carte .bandeau p{margin:0;line-height:1.2}
+.carte .bandeau .nom{font-size:19px}
+.carte .bandeau .heure{font-size:15px;font-style:italic;opacity:.85}
+.carte .corps{padding:14px 18px 6px}
+.carte .corps p{margin:0 0 .8em;font-size:19px;line-height:1.5}
+.carte .note{font-style:italic;color:var(--vin)}
+.carte.fermee{background:transparent;color:var(--ecume);border:1px dashed rgba(216,179,106,.55);box-shadow:none}
+.carte.fermee .bandeau{background:transparent;color:var(--ecume)}
+.carte.fermee .corps p{font-size:17px}
+.carte.nouvelle{outline:2px solid var(--or);outline-offset:3px}
+.compte{color:var(--or)}
+.nouveau{display:inline-block;margin:0 0 10px;padding:1px 10px;border:1px solid var(--vin);border-radius:999px;font-size:15px;font-style:italic;color:var(--vin)}
+/* Boutons */
+.inq button{appearance:none;cursor:pointer;font:inherit;border-radius:2px}
+.signe{margin:2px 0 12px;padding:7px 12px;border:1px solid rgba(216,179,106,.6);background:transparent;color:var(--ecume);font-size:16px;text-align:left}
+.carte:not(.fermee) .signe{border-color:var(--vin);color:var(--vin)}
+.objets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.objet{padding:12px 6px;border:1px solid rgba(216,179,106,.75);background:transparent;color:var(--ivoire);font-size:18px}
+.objet[aria-pressed="true"]{background:rgba(216,179,106,.18);border-color:var(--or)}
+.lire{padding:9px 18px;border:1px solid var(--or);background:var(--or);color:var(--nuit);font-size:17px}
+.autre{margin:6px 0 0;color:var(--ecume-douce);font-style:italic}
+/* Ta soirée */
+.frise{list-style:none;margin:0;padding:0}
+.frise li{display:grid;grid-template-columns:62px 1fr;gap:10px;margin:0;padding:10px 0;border-bottom:1px solid rgba(216,179,106,.14);font-size:17px;line-height:1.45}
+.frise .h{color:var(--or);font-variant-numeric:lining-nums}
+.frise li.passee{opacity:.5}
+.frise li.encours{margin:0 -10px;padding:10px;border-radius:2px;border-bottom-color:transparent;background:rgba(216,179,106,.14)}
+.pied-inq{margin-top:50px;text-align:center;font-size:14px;font-style:italic;color:var(--ecume-douce)}
+/* Mode essai (?essai dans l'adresse) : pour vérifier la page avant la soirée */
+.essai{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 16px 14px;background:#2b0f14;color:#f6ead2;font-size:15px}
+.essai input{width:100%}
+.essai button{margin-top:6px;padding:4px 10px;border:1px solid #f6ead2;background:transparent;color:#f6ead2;font:inherit;font-size:14px}
+@media (prefers-reduced-motion:no-preference){.carte.nouvelle{animation:arrive .7s ease both}@keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div id="chargement" class="chargement" role="status">Ouverture de la page de l'Inquisiteur…</div>
+<main id="inq" class="inq" hidden></main>
+<noscript><p class="chargement">Cette page a besoin de JavaScript. Ouvre-la dans Safari ou Chrome.</p></noscript>
+
+<script type="application/json" id="donnees">{"s":"inquisiteur2p3432","iv":"namhtVeQPXBFbUng","ct":"-veBc_bDoRiflhOHYrCzV8h2K7YB_kj_6lF1HWY2jOXeAhhJm4rOnLW9I6LKJRO4gz8qb27orVDHfw0HaEodFLupeCTGj78F4o6Q2Bbe4xaJy8sj28tv3rVWgJAzrnuHM9BSbHzjQm7zH-HAz1hrEp4NVbzZk15CJ4fyKnGGak-ZePFs7YopfeQHId8PBYbhDhAY1o04hRE-5tSqzShbLZV0wiSYdZZiIZkB3UzZgjgc1W87i34IYd5U2G8Li853EjWQUrodPDLc4H7-3oaH5Yn3Zvg59L-SNVt9zsSruC-PoZqRP8V0oJa1GlUOyHwiSCw-XsYf4nsqhBb0hn7lTW8JRMovogvIu8CjTDOwoErmZd8dVy9TH-szzUoKprA34DwN6L5W-O0Lpjn2ExHVPSFZnKKUxfhq7HlQ8ioRa1kbLElf95H44v9fMAkKMQoQmN8DO0i7EZVjEEXy8I3mFLncp8uEXzeJ0lrHCB8HGC5iHlW3czXhylmK631Lg21dkG01Zn9koCppqUhTcDxDjBo493UtAuHoYEeyfo6Ifzn0vZoJhk-YtMiKqjl-u6EkSmCFp3DZoO0sJ_ZAWR0UooYDOVdZyJxk2YjOA-HtmtMroDNCTYbXRz_YBM1G6osJb5vEjrk42rH9VpowySVs7L3pbEDllpU7PREwuxR9T4NGNTw0Vy_mu1jr_Plpa5NBq_o9Tspn7Yj5s3lHgNGPckKMW6PYKlNSXAP52yuiAWp8gxNjQ4KXfLl2EcshuDGszY3H52Y2jedBUHLG7dTT7nsZZrAGTCg4UgnlSiq2jEoquBue0-7erqHfhr26CWXltR5EoHbipJk0zom3ZIreTOQT1KZj7PjTM9YyRcjseBTPkNL5RYPmBoXzaXboRvM-RAM0tJPH26nItd4M6O0iYOSUJYfzvj0mp_fcv4WRYbEj4-cgqZkvP0rHsxwXx7iyQ6bwRZxVSuot6g5BwF4uBRrvhaAoNu037kRHLMtHIUFe9pWtiFQY0uKB0fvhV2XuBRIcY4FzrWyiuttS387DYKRQEeK3rchExXRb8whuSlk5W3y32Ifz4ImIUgY3nvduw9vUZaD2g-iqRgtHqxgcaZpE03jG29w-x0bp_mzFDpAGNDIpw6fSvNHCv8_-_oT15nEA_G168NV_6qawZS1mRpWHQQIr3s-NRoAnuMIALrvpEHujbHmElRixRX0NhCo5H-vZHvnWa1UeQPKNvunIgCYMxvWvnFV9NUxlIcE6j4evtY5zg6_d0Nq7UGrCM3wMLp-buZtGuXR1agdEg0rdGu6DOLmBhLk2e450mlEG9yJMnPFozo-o2kCVcw_Fwsm73gDO2H3-uBzzQX-uXxX9aSn_1hAod2hyHpx0uCK08eioGITkyFK-FOhhrpAF2eYFlOhDIXBbrTpL1giTla1SgqUN9-Tej4Sjd461tsnnpRSnS5D-H3hzYJ4wi6Zt3w2qgUaRiBOAHmOpYrmEvA-ZGG7C4jJjqTGcSIMlxcRChIInPVlLG13cq0MlcALCuJe_iUj11hyuw_Bbkvc6Dc0pnwpktJsfgw7VVfvHNMZleaz3Qq4QZSBQ_xx7Qljw3WLmhzemBWRMNRmr1fiMbcADrAsdv6YrL-9nhHoTouJAdBUdFsgvcRRoQg6mGO_MipBHwQlt01dnTaYRNQRuVFAw0XNdmjb4h9570IfhDUmMeU3Qk8c1AOox_pcI2c72BkfXMPY9H0LgG0ya3F0-xg6ap7bT-8lBcO3-FednfFwErrzuNqjos9RCIUPPSzaTHTTyeg9X1VaFe1JZ3q36M6FLt1AsVidxLYR2kuoXBQba1hw6z9tYqzmtQ3dBC5TrlI5qh27erepGJKH24zibQq8pbnd43XYhZTzarmEm8KGZsTpXuSGHWVuJ3Num1-Or4IKUWbk-HwPFdk0u-jJLi7KSl29RdpH71XimEqjpWRbb0PDXAeGpgAMRDviaz0ZmMxYY4q_5UbeaCkHnQq36xohML9FL1pGMEJW8VZ9aNOBPzRzEJqgKxCGPEk8bscFTB8Az-JHY4lCc-6i2h5ESM-S0WsVX4HMdQtnS_ilOVEQv9vClyyeW2zu70N7OjceAmHcyy_aa_d9EbY_FmMWpDWA02mReljTC8HT0wF_gbRf0kdHSXfIyHQXI7bf7xR-KWMbWjGOsb8MPnU5uzoc1F6-7O4yBOwRfz3R4saNIdrvHT-2rWMFapCkNY4TBhBNEhmorQRSbaynJlxhIMA-FNExKqqld7EauCWqSZmkq5miDR0XO6912M5j05NmdbWQEa8bNCvFbKoDyhezogD2yJBusSy5XwN4lBqmTJ44bZst-a0X-xSlZ37A0xtynvnuhdWoxDUEnfDHT21JdSDKvQxsrfHPoRVWYPWbBdRQ64whRnSPbz7eO-HbD6UegAn7xoSPDRw9otcL5NV9nFQaVdFimV_U8s3K5CjLYGu1vSfepLTgieFLP8jI4Kgg-Np02IE6fOJsnzpskIWXSAfn7wiBeEQ8BMIaSE0Ly72A2CQs1N3RVdKiWCC-9lTIBBAsxO6qWLfcQ8kTyC8G2GH7SgCZCF3WZu2EwT3Z9qUSjR2itUKsJCl8iXzsnKd1WB0VF2NHClcVeF7cgoZvq8nLv5Ozp04bFJrGer5lZIylaariNPOI_YJyM6-z1e52LuS74XzqfhtnBc-gXAXunj9K3Fz_w6okM2A_pcWyKMax4FiRZthFYWDbyX4WUdVB23F-oiW7q46a6N5lrwEbmd8-CPeoGdOR_MZrMxrx_7jz54oWjBMi-6uXCz2nUe8xQOBD6BLfF1klml9tqZg7mjmqHFdiQKudp3QW4AGkkXlVIR22EdCAhrdfjIU5Bg5H0N8Q7DExbwXB41-kB6wMbnXbV09H1InaCt6daUowPU7mzjG5QOS1bM8bjvccuVuz-kbckNwRScDikjuenFBSzRpU22jbnAvolltHhuXEUxlFlb-VFHzm_bPRuK2yNtS23HUZyFtpntjXfPsUesCEWE_EufMyIm_JUF0mIem8W3ouWzhGDzSFn_mAjhDg8InXoVO4RDtBvLQt3zK4UtIJVD70b7Gbb8C3cq-mZzxDqXHepE7pGZ2oJYNwezO9NiSmscP9nsn74w59YoGgn1UZuZqHYgbkArQNsdfbLAGjVxR7hymDVlYM4z41sgj0BvqCe7SPTjd6Qtcaq-sCQ8M3YA0orXIDIaA2-_Oqk38MUSeRQkHpMRG2nBH1X--N1w3Ia2ESWABeYIGFijZzcpURPmYUgTM66KTWU-JVagp6rR1AeYBWNA0khDVUkiJJXqWG7vVKWhOiQvQbfVK33WIhhPzSbEviQzEzAzBhteG8JwuoNIEhPK0TfhjRrpWZuug4w88QklDIN1nCOvj3fK7TsdhaPlbhJWkGYRRt5JeOEzcocyx4g1uEBHR-TGk82iVNCj0_jIlA3pAFEduI8n2d0p7x2Fdh4XGcowcs4nhYFieSJ-VSDI16kBCNy0JhpsgsDL5PhaTYeD8rwYX33QA5bkgmvvIWfwP-L2wm2XePc2Cu6KhpJpVcq9GpRu5IvdsFO-Qxe2tzY8iBgJDU_7P5Gkz7qd0bDFF0-QH_gZwfMTCofiYaCJJPsS0TLFn3WzPDM3AWceJz6r4wJJNVhZXd2QsKdZicvUuMk6KgaOTlKbNKMYhKVMp_YVuJHmbZzpNRVyGp6pPpXYG85RTis7c2a7fXau52nz8r7kmZUCia1R3hSWg3IWby_6qg4nnQg2i6bB3nw_zElef0vPouBtorxZa4vlk-hBbjieEYp5SdW4dWsAxpOztLlZ-g2ncv2UqU0lCUWRU8F_DwwNdvUeRqcEU8KYggTiAkmGNsimbNZ1A-pW9Bc-gpKWIs59WCunFLkC4oGsJAsYUnlmw69CSA3iYoufvgM5QYk0XfUISWTNuzYkf_Vrrzvs0y6Q39HrLPJsTW4Zmf-U7zooYlzmV1R7orCeJgABEZmMqejijBZ53e4vF8L3i9CYDQ_czFN8syL1rFKEMdjJZGz8R9T-swrIxRro3hSEbg0XqPQgyValrOPlTfIvk5SzBsUpGxDCgdY1RK0BRenYE4nRHZ-RyYyRYeJH7fNdKjVrS26D-ObxK-Ee3KmSJiBUy5VBhB6CfxiRQFU4_xPLB2aFEKWQb8yItNay9jMorAgEbOx5curegRXYmK5g2bB2GAyyiRHFqVRkeBhiyMMGl6z0MFrGSWimOH7FBZDjmJ3hxrFV0XGeZAFpl9HDbjRPGCNjTQBBjs4DkQtE9BT0geCpvDO71q_ahs-XwyE3nfH9JkcYlb-69pEoij_XkQQ_KThHMhKsnhLP7M48a7VbBCwNX80p6PdCzfX-h_Ph3ph3UA56nNg-OVfoOAneevEzC9lOrLqWk7gFDuo-LvcqFQ8HQcDPGccCPuGDp3qsMglkQEv-RxDyMyj5Y8wIrkhLjE3d4QhCdCOfutWl_pBjLRrUZgR4QgIQkH_G_f9LYA0vXDa0Flck2z6A2l6bl9C8Pw0cyoa0LHCIvs0PSB_hJ8gRQMojug4iPVe5XfE_i4WbnjmNYZnxNLOBMj90WyJBMJWfzjK-582U3L2S85FluNlPbZZmSbh-GMNmVfZWhzZGoia_ZEoEEcQAnRX90MVv7zFizLiHiU3Sv1ru9-nwpf-WvTM-yMNHV4EvKdw7L1dhPQBgcHcKvdTr4UZ7KTvdWFCxIlORByb83e7QZyRnuMlPmzSYJvN5l-Hu-TQn1zQ5cB1otgeCuHzJ2jveSp5u8Z0KIvJEaKDmTmaM7wluggacNABnbgZGnVk5XVWz5PZ6yFZ1RLxmrI8WhKRNHWs4ozgKYvpJ2jF34RxhwNRZtMVkWzz660rNthkAMttv5zXv3-n0mot5duSCxnf9csPFakER-gHlMulk0jffrTCOP48hXBB0jSpEzHOc0jW2jsRRcjsGfAHTSQcTW8hOn4CVrSWH22J3CJbdOZ-18L3ll22D66QAxIylCxUTAgYfX3D4uPcd9XtOtUtK2Se0rwdvOFPP5dOO_7aOrfmLV8w3S2Nsn0ab-i_mtd5RTtOeGbeaY_-sW0JdsAvUHEV99-4V0bBkBPsTMKbiZ_AbldpjPPI9440Q4H7RbQfdIqSnmutj8MEUxNHGf-4qtV91ht3MXMOlWX5MVOiyLte3sFpOMEBrrk9XpCFMpj9gjLrnz7mvcIize6WBDao2AtV2-M4wBuybIvKS0zZJPeSw_LcowZ75lIDwYxLJeGV4TmJqPNNua8hShJCMwd2yVMQfFb65SXZEuHDRYqKutyIQWRW2tkNv0w38FZCxsjJfCOlt4j4krJ8mX4cdDZjAIH7WFbgmVnBIGyxmM_wf6Im-4J5AHUAGN46yFQhQcOzdvod_H0YwcnVehmtAvE8IbkNRNMOMz3SHcCQ_PvSfEiwgoYU8w2vPwGE_9B85HswxRuMOW5Hy74QDMGLI8gahxe9XAJCWeBralaps1qCcqcGDn9Df3VDQHf0T5GuApOgE-qIuJ2ypAwJCKTKgKybTtj8tTIl4UMgNFvWwlBIYPSz7cN_sSb6TPpf3NQ5TFRnBD18UABVhBmrUgkIsHqnK9ji_jlxOHkbfETb0bvu8JpKHsWt9JEIyZkwtfnWWfhHBEvnP3x2UeKGFAYijzqxN30m0a4k2L7SOvnO8t6owme8VwXjYrVQxLWS4iTT7j426a6I6w2Bj6okeiupYfeHnwajavbEI4Koh3aqovc20WdMcj9wdBLTceZPC_CFPbFISaQvKEs8g_M8QuBoJDrXdE2I9gfOfbWlqdLpkpEC2JlOU6SU1lxnB_gtbz9Y3iG3BxEHI7t2zwTpqABQCo7wkglDcadeVi8MvmXWFxrcirgeXvFC3Uuem9eCsU8CNemfUYpNYi5RZlKShDRBycYrTmjUqSfz1u7OoXauJI1Rg9C9-KNLUHmceup-qeWEGFyV8VHDKtrAV9uFwBjhQvbZ1KY8NZF_pA_lkeDfstNTvTbVa097q4qR1g6TULvp8tTilm7HnvoSj1AnK1ibP5T5MTFJ_V0_s4zPNBHY4JvpUG40qudCT4Z3GSx75M1Iab6KMSFThBj2Z3zgIzoJltR5J0NpEsR59bSrN6pkUVr2UmmksFLUY2_K95fbU6EH7-y4BpUfYO9hXz8nU1Lb1oH09lmspv8ddKu6CK68e6q268ZXTbOERBzMZG2pXOyqX8KZgEaYonDXFKi469uMZ8k-daMM7OeTYYaPoQyPX310jsZNALWt_QlPEbA0szRhLC2J4fUaJJ--TK_F5NQrq9_twzTDrE_mn9DtWD_pD5lhq2JFTd6yvDNLeH3KPOiOoAAVltXoTdYGy5vgOfqzB_1m_rCJ8zaNgsKQScKauENzk2XGx8iLPzFPmImQTS5YP_aVyd0P_TGsppBgJ9hMoGIV-Az0tE07CCr3P3Jg_nA6LCaw6oN_IeEsJ7_1ZkfKSKwpDxDIPw5lmvKOaZz6TKIrNd32Y0E1lDOpg_HKpqDYBqtmlD8E0wog1nBZ8pEXgEebTaiR1xl5jLY5KFSEKZcYy1zGPuRxQdL_yTGl5ua9AjW0w_A3m87VoR-nTivq3yMqUE8Ulo4n9AecNkqIQCTyn4Nf5B3UQ4TyS52349PO8Gbr7dlictQfvNOZOR2Y_EpUmsFG6yE0iwe8RGxJQcmjZwiAzmBPyq8XahAa8vepY0vOg3XOn_EWYaxKs89yYbLZMGH7sPxU9qaLlskv23CzRifMj4CzWVlKRXpNJbbyVudqiO7_uaPxyZka8pKPwUYoT0YLhlOU-Z1w8P7LRGm0rkHHzzxlVIfiupdoZAcwYxMSKDCZmZlPhKoi85hjgCzv8hyHOEW9VGqdF0R2wNQr_BAXbqUPd_6j8rUi9QZEVCdyJ90zB83f-T6kLOgONJ0zLu5VpVC_GjBvyzPO6zTnqCZUedHGqJE6pJMDETZU-KE4i62-kQqeJwielHHy7UqdglD-DFxcVP_Vv4--zlSSrG2k791FIKX_bYzDOVAd8G99P-a0hY5lN6jC-ntCnkXEBePcrUOw-bpVjJXzuutvX40fGl4fipgAy8pfHRQwXj4g5To7lA5Coyb0zPLXpH2WSIBwQ8lG-AXQvciTRliPoxhxHoO3jojh2r6Hc6R6zHAhXPZfkqfyD-hUvJOM9Q_KmSPWKWgcMzUtJSNYN3JCMv0eE95lJh-1L5UdfXJvAcJst-Y163uaj5O8L4HA9GOhLCCGL9yc8MJwJAvL96dditSKRxDkyDtdb-00btIez97V_PpZDKaCJzKqOEqel7rWC7Py-B8AKe36PNAQy0FM3a3cmzaZNK2obrYoZWa2web_RJ86CymoYZiaca3T88MDcy45YqeAheBiRdaRC38tY5cp6y8JEhfd7MULyDNM-5GQO1vbn0YGtEb3bskuZU_BsXVTldjyu0i4ocJQN9TnM_LR73h7nksxsmYnz1hLny95wW0Po673w9BjimhriDjw-lX-WPg0-BkWdED0ThaZ8FeJ8fiHk3s7xahMSyPk_pIChe0TeeRbwiyMgmO3eNDFPZNqOw6xmjvJSgSOIdBtb-OzJYUk2aTCIh6kdXEch-E_UP4tJohm6WOjMCov5rjWh2KZKiacRlIibtf8wohT_sSn8ijL2OwPROQjew0BSqL_rBSpU0LyWbnFSPuYqwRBUDk5Vl8_8YDM2O3au598TjFji02RzVWMXfXJNxsgCxTeG3Mc49SgDTCS5dLaYizrXtKDxm_2dBK5IGigguJLtnR1r3ihZUB0HK91NLNKHQ83eJ0xHHMYDMAuCOLqw9emh6n6fYinApnQyba9a7VYk2duRsb7aiJ3jROhzkHkZMc9zvEIJCqWF_1jMZ5ON6zlok_eisiZo63u9pXqKh0XpbwNke9zsDMfV0MRR_fc33f3FiWtq57OWC9aKzH4_vhkMqcMtvy6mIpjaWopvsKMpzcgYtKALoHAh6KFUI3KPa5eptYtXtSdwut0T5Yx3hfFuQyyBIGYn-JOTniQ7BrT5yFCwaCnk3-xM8G_6Bb0EkJ_dC7e1aAVFkrjMQ-tflscGijaqSO87lrp3PnbXaaNFdjtFvAPDU-cJwXce7H99qtepbKSXXxeuMGpUCW2ozDHuy9XLWGuYBrDL2eIdy5c6aCdHQ7GeL-LxEwbYGbhvmYfFZCWjWlEMi2NUcYkjpiMubb6WAMyvRqoBVTp2qmJdzMceYKuBhi4skzO726t0uzWjfKmRQ8_2Qip3xTu-Hhk6gGnp2gzu5rS9dQNnj2_EgRukuUUbTWbXEriVYmTEPSEvzAXSUM15IsHYbm65uasBU_EqRqvRD1S9K0W5AzFlB6UTj0IByKaDAVmkPLdVkUzLtDsCo4AqaOYn3E-aBhcn6uGzA9eKE9YdsISvhp6NwEfZau6KcwISHUsKDkeAVU7yT7h3s3dV9NJUeJEHycNUPUeWHthB7UExFzSsEV8kzTyEjJgZ-ARlw1oDd3G5VyxacPeCis5D2AguLqmZruMIHSWWMEvHEVQojcezFXOXOxuVJRz6rm5s2HtGX_CpxTWQShgWFt_fiEXjq2sIJd1BkCDAdph2CDWfK9AJhCIcU3uPEMDwOCS8OZouLPFuNsYswv5OR5Qm2SC5Sb__vAHtKbJ57Sm3fqaGGssWFjEsYyRB0y6FBAV1WiHfXYsvtSuDKNd-z8DUGAz-3m60vaP4VejrYlFBfNHD-Z_W13m8OhcX5uJKwZoxmK39E8emJlaqYZ9cXMW3HwMZM0p0IXlrWJYfOUcfeeAN-asmPgMMn3mcVYt0yCtH05sWvNS552VHgxgknKyllTlhDM-PHjGTUV5O-F6PzE43POP1iE1S99ODP0gOPSPA9tanm0lD7atvTmRskfEoXKIvgw82cxo8NhVd9JvJWeYay4iLm4n5JU0rIXRRh3nXD486X1qNfwG5SicOULMfBq1RovG7_pcFdjng__gPrJ1O5DZ00Wo3GVWgzKkf_jDTr-maXsIjF0DkVy5pIZ-FQM2AZ3lZ5kAQZtWgRmSM7YxeE3bdsrnXpUCkhzxUZkhEXhV4rxpMxk8LQeI4QyJKYXRjIOreSYttLWaKTYNyevwOHN0KN5C6uS0_B6wr6BeK4bLiMNIeCGsjK3KZndfwOu2sgXdOxkhw24dE8Jluho4UbVDOXs0S3bqymFcd-NtKW_rBkaU78jnAH3vtSYx7R9LJWKYNOSzrFfcRHJibHMyVgXEjOHJdDmRHKF02LPX50iJ_kkJYLSG-tO2O2_3KyT2Mg8vtv-3IwGz2Kk0brmBqtnpxpcBf5cwibwbF7lhd4JfWpaNPAoRnhyKJbU5vXzMh_4D5u2P5Jo-R3OgfC7t46UwDMt-iZizTygfLp8rMBk31_IBjhW5A3Lo3SSdqg1h5Y1l2U3MqFvJc6ROspjW2gW4u3CNyMfIEUkadAjYfuJSIYvgNmsLxDjRg4pJ433E5_z_GUZDZR5XEHLdyagFpm1dll8K8UFcWtRb6O-uq5Pdg6QfqbieO-kbZF2mhE6Uu0gpBJLKRntQy5amB85G-U9w08wfHKaG6EnzAaAFA3zIr930IW-cy7wSftIvt3C58BnGr3IVXAKFsPk9L68gVuOmQLiouO5b8sM-4onS6yW2rF4IJpWjmxdQU6vxyoXv3fDCFSODeFeWV7WlE2iCFxXrXNHmW1Yf3IUUBQaBJcuwqhnGeM20LjRSC_p9R9ocHBbvGNv4LQ7Zl_hgDNuDuBckKZAB7Unf7JT19DjobvVd8TKpc_3iSObBrmToNMMpF0VswnIj22UlifRvNEnv90zz4dQrIIdlnch1zges13AGtX7TIzfsiWxhSp57jmQEhyU1SYytgj5XC4SR_IdiHbC1eIrQHtRqGTWXU6kJhG5SF4PDNdyV_1RHTKcK85zw3MP5pWBxCmsfofN17_zgH2XUPtHm9f_0xPWlZ7PXScBXC0jEJx6olU1hexuDGFhXGCZxTa2Q7rm2bgR4kjHprzuIp46Ng5szqbYAhYBZdOfU1nMbySH3KzSjWFXOsjSU-gXenzq0sVpTXEzmRxEcBe2ZgpPI0dFsA3LA_pS591J6aalKDiyk2R9gLHFZE72ifAggwmpN1CFQ90agpYwFmB3tJ4ezVFHQcJZpazhWmyxv-E3fwyFI5WVMlbswSFJnfF1Mi55lfRGzKxf5822B2EzKS56JfRRodcRfxkGUXLNUrqUk4BT1TaAMpPo-vNxzWWR3WP_CEgZupT7OrE6bhwxpxnOqGsEvljcX7C-ewmDIzKLio55up74cQpbK0piDiVzx1hAeL5xSyPQCrJ9sf1Om887M4q-Sm3MdOoV2YMI1B4nVh41YwvohMyGlOi9DVct1cj2ri-BWRxQdBMyGQ_Pn9mMASBVpWgs96D8zXJ_M36btDxbvA4HxtEJbCV0Y0-PFnQvbdbCmIYlc55lxhw3eqavKVfgT4aMmi3sIDRtxxxW_orKBeTckq8sCI3MBPh1EjAVEA5M_6JNmt44Eny2VU5IkMo7NqUjMnDN6Q-BWubi-pdT-_zMqLecJXjw44J8WoDhhgRsyylQrmInRQisMbmodJMurTOA-qaPbf8BQuW63-2p1djMMjgoZ4Y6PCxM-FcET2fg6mogIIe3nws7xGWkNRjyAqgilhVbqHDmMnFIrxVSdrxvSIqhGZqBn7NXbY3jg3l9MiKGYLSGq6vZEdtiGyUDokbN5yXhk-3Cy3DEoN_Oa-_l4-hYf3PWQfIKpyKx-FYQY0sfkUMAeT35Xd8ioRoZWGhqwyScfkKn9QgZEvqq_kr0YTCquzIi17zHrzzIy86O1j15bnGu5xy_TR8OWUTuYryXgivZhLctDDTBKzqhrkAbQWc8dMe0pWcUHOEmuDEC8Oi0cqpU_iG8MXZQs7Ny3Ay_WcM3m9rHqMDon27PDxcys_BxEiFKRRMiiSVhz9Dipzfymzrdva3B5M_74syBh1xlwbxaqnaWHUVBpR8GSNpSTYXmv-THEHQIfpg2yiI_B1d4K_v1tgob5erhpfe0IlS6sh3Pq7xevvzDKvAZNJYKMmKdeoxQM6gfREtpp1jsZEpjsjV-0-NB3VKA76vJOfun64czxUU6YpURpMFPaHJJtohUb95lV8rU2QmadBavVmi3QMwX2ECSwZsrrgg95GgEQfvW4O5d6JlpzKQTE0aqJLqZwBcHpj3uQWN3CbIDB9T1tfyWSkoV1y52FoPfzCQ_1-dD3_H5kR9SdAGQVFec9rz3fYZ1NvgNIPedzy8NeeZsgVZVA8Z9GV1JwZdEx3-Ko6J7n3FxSX1AB6f2FLuAwqk30y4Te46ma4ZEMF2UpYBXGRw3HVkI"}</script>
+<script>
+(function () {
+  "use strict";
+  var NNBSP = "\u202f", NBSP = "\u00a0";   // comme le reste du site : insécable avant « : », fine avant « ; ! ? » et « min »
+  var etat = document.getElementById("chargement");
+  function echec(msg) { etat.innerHTML = msg; etat.classList.add("erreur"); }
+  function b64(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  var d = JSON.parse(document.getElementById("donnees").textContent);
+  var memo = "eau-garde:" + d.s;
+  var cle = (location.hash || "").replace(/^#/, "").trim();
+  try { if (!cle) cle = localStorage.getItem(memo) || ""; } catch (e) {}
+  if (!cle) return echec("<strong>Ce lien est incomplet.</strong> Ouvre le lien exact que Renaud t'a envoyé, sans le modifier.");
+  if (!window.crypto || !crypto.subtle) return echec("<strong>Ce navigateur ne peut pas ouvrir la page.</strong> Ouvre le lien dans Safari ou Chrome.");
+
+  crypto.subtle.importKey("raw", b64(cle), "AES-GCM", false, ["decrypt"]).then(function (k) {
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(d.iv) }, k, b64(d.ct));
+  }).then(function (clair) {
+    try { localStorage.setItem(memo, cle); } catch (e) {}
+    lance(JSON.parse(new TextDecoder().decode(clair)));
+  }).catch(function () {
+    echec("<strong>Ce lien ne s'ouvre pas.</strong> Ouvre le lien exact que Renaud t'a envoyé, sans le modifier.");
+  });
+
+  function lance(p) {
+    var racine = document.getElementById("inq");
+    var ESSAI = /(^|[?&])essai\b/.test(location.search);
+    var decalage = 0;                       // mode essai : heure simulée
+    var vus = {};                           // ce qui était déjà ouvert à l'affichage précédent
+    var premier = true;
+    var MASQUE = p.masque;
+    function maintenant() { return Date.now() + decalage; }
+    // Les heures s'affichent toujours à l'heure de Paris, même si le téléphone est réglé autrement
+    var FMT = null;
+    try { FMT = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "numeric", minute: "2-digit", hourCycle: "h23" }); } catch (e) {}
+    function hm(t) {
+      if (FMT && FMT.formatToParts) {
+        var h = "", m = "";
+        FMT.formatToParts(new Date(t)).forEach(function (x) { if (x.type === "hour") h = x.value; if (x.type === "minute") m = x.value; });
+        if (h && m) return Number(h) + "h" + m;
+      }
+      var x = new Date(t); return x.getHours() + "h" + String(x.getMinutes()).padStart(2, "0");
+    }
+    function manuel(id) { try { return localStorage.getItem(memo + ":" + id) === "1"; } catch (e) { return false; } }
+    function ouvreManuel(id) { try { localStorage.setItem(memo + ":" + id, "1"); } catch (e) {} majour(); }
+    function ouvert(c) { return manuel(c.id) || (c.t && maintenant() >= c.t); }
+    function dans(t) {
+      var m = Math.ceil((t - maintenant()) / 60000);
+      if (m <= 1) return "dans une minute";
+      if (m < 60) return "dans " + m + NNBSP + "min";
+      return "à " + hm(t);
+    }
+    function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+    racine.innerHTML =
+      '<header class="tete"><div class="masque">' + MASQUE + '</div><h1>L’Inquisiteur</h1><p class="pour">' + p.pour + '</p></header>' +
+      '<div class="maintenant" aria-live="polite"><div class="ligne"><p class="horloge" id="horloge"></p><p class="etape" id="etape"></p></div><p class="suite" id="suite"></p>' +
+      '<div class="alerte" id="alerte" hidden><p id="alerte-txt"></p><button class="lire" id="alerte-btn" type="button">Le lire</button></div></div>' +
+      '<section class="texte">' + p.intro + '</section>' +
+      '<h2>Les communiqués</h2><div id="communiques"></div>' +
+      '<h2>On t’apporte un objet</h2><div class="objets" id="objets" role="group" aria-label="Objets"></div><div id="analyse"></div>' +
+      '<p class="autre">' + p.autre + '</p>' +
+      '<h2>Cartes de secours</h2><div id="secours"></div>' +
+      '<h2>Ta soirée</h2><ol class="frise" id="frise"></ol>' +
+      '<p class="pied-inq">Garde cette page ouverte : elle se met à jour toute seule.<br>Dessin du masque : game-icons.net, CC BY 3.0.</p>';
+    etat.hidden = true; racine.hidden = false;
+
+    // Les objets : le stylet, la fiole, la coupe
+    var choisi = null;
+    p.expertises.forEach(function (x) {
+      var b = el("button", "objet", x.court); b.type = "button"; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () { choisi = choisi === x.id ? null : x.id; majour(); });
+      document.getElementById("objets").appendChild(b); x.bouton = b;
+    });
+    document.getElementById("alerte-btn").addEventListener("click", function () {
+      var c = document.querySelector(".carte.nouvelle"); if (c) c.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("alerte").hidden = true;
+      // Lu : le « Nouveau » s'efface au bout d'une minute
+      setTimeout(function () { Object.keys(vus).forEach(function (k) { if (vus[k] === "nouvelle") vus[k] = "vu"; }); majour(); }, 60000);
+    });
+
+    function carte(c, montre, nouvelle) {
+      var a = el("article", "carte" + (montre ? "" : " fermee") + (nouvelle ? " nouvelle" : ""));
+      a.appendChild(el("div", "bandeau", MASQUE + '<div><p class="nom">' + c.titre + '</p>' + (c.sous ? '<p class="heure">' + c.sous + '</p>' : "") + '</div>'));
+      var corps = el("div", "corps");
+      if (montre) {
+        if (nouvelle) corps.appendChild(el("p", "nouveau", "Nouveau" + NBSP + ": lis-le à voix haute"));
+        corps.innerHTML += c.html;
+      } else {
+        corps.appendChild(el("p", "", c.condition));
+        if (c.t && maintenant() < c.t) corps.appendChild(el("p", "compte", "S’ouvrira tout seul " + dans(c.t) + "."));
+        var b = el("button", "signe", c.bouton); b.type = "button";
+        b.addEventListener("click", function () { ouvreManuel(c.id); });
+        corps.appendChild(b);
+      }
+      a.appendChild(corps);
+      return a;
+    }
+
+    function majour() {
+      var t = maintenant();
+      // Maintenant : l'étape en cours de la soirée
+      var i = -1; p.soiree.forEach(function (s, k) { if (t >= s.t) i = k; });
+      document.getElementById("horloge").textContent = hm(t);
+      var etape = document.getElementById("etape"), suite = document.getElementById("suite");
+      if (i < 0) { etape.innerHTML = "<strong>Avant ta soirée.</strong> Elle commence à " + hm(p.soiree[0].t) + "."; }
+      else { var c0 = p.soiree[i].court; etape.textContent = c0.charAt(0).toUpperCase() + c0.slice(1); }
+      var n = p.soiree[i + 1];
+      suite.textContent = n ? "Ensuite, à " + hm(n.t) + NBSP + ": " + n.court : "";
+      var frise = document.getElementById("frise"); frise.innerHTML = "";
+      p.soiree.forEach(function (s, k) {
+        var li = el("li", k < i ? "passee" : k === i ? "encours" : "", '<span class="h">' + hm(s.t) + '</span><span>' + s.html + '</span>');
+        frise.appendChild(li);
+      });
+      // Les communiqués et les cartes de secours
+      var neuf = null;
+      [["communiques", p.communiques], ["secours", p.secours]].forEach(function (z) {
+        var boite = document.getElementById(z[0]); boite.innerHTML = "";
+        z[1].forEach(function (c) {
+          var o = ouvert(c);
+          if (o && !vus[c.id]) {
+            // Un communiqué qui arrive pendant que la page est ouverte : marqué « Nouveau » jusqu'à ce qu'on le lise
+            if (!premier && z[0] === "communiques") {
+              Object.keys(vus).forEach(function (k) { if (vus[k] === "nouvelle") vus[k] = "vu"; });
+              vus[c.id] = "nouvelle"; neuf = c;
+            } else vus[c.id] = "vu";
+          }
+          boite.appendChild(carte(c, o, o && vus[c.id] === "nouvelle"));
+        });
+      });
+      if (neuf) {
+        document.getElementById("alerte-txt").textContent = "Le " + neuf.titre.charAt(0).toLowerCase() + neuf.titre.slice(1) + " vient d’arriver" + NBSP + ": lis-le à voix haute.";
+        document.getElementById("alerte").hidden = false;
+        if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
+      }
+      // L'analyse de l'objet choisi
+      var zone = document.getElementById("analyse"); zone.innerHTML = "";
+      p.expertises.forEach(function (x) {
+        x.bouton.setAttribute("aria-pressed", choisi === x.id ? "true" : "false");
+        if (choisi !== x.id) return;
+        var attendre = x.apres && !ouvert(p.communiques.filter(function (c) { return c.id === x.apres; })[0]);
+        zone.appendChild(carte({ titre: x.titre, sous: "Expertise", html: attendre ? x.attendre : x.html }, true, false));
+      });
+      premier = false;
+    }
+
+    // Garde l'écran allumé, si le téléphone le permet
+    var veille = null;
+    function eveil() { if (navigator.wakeLock && document.visibilityState === "visible") navigator.wakeLock.request("screen").then(function (v) { veille = v; }).catch(function () {}); }
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { eveil(); majour(); } });
+    eveil();
+
+    if (ESSAI) {
+      var bar = el("div", "essai", '<label for="essai-h">Essai : heure simulée <b id="essai-v"></b></label><input id="essai-h" type="range" min="0" max="130" step="1"><button type="button" id="essai-raz">Refermer les cartes ouvertes à la main</button>');
+      document.body.appendChild(bar); document.body.style.paddingBottom = "110px";
+      var r = document.getElementById("essai-h");
+      var base = p.soiree[0].t - 5 * 60000;
+      r.value = Math.max(0, Math.min(130, Math.round((Date.now() - base) / 60000)));
+      function regle() { decalage = base + r.value * 60000 - Date.now(); document.getElementById("essai-v").textContent = hm(maintenant()); majour(); }
+      r.addEventListener("input", regle);
+      document.getElementById("essai-raz").addEventListener("click", function () {
+        try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(memo + ":") === 0) localStorage.removeItem(k); }); } catch (e) {}
+        majour();
+      });
+      regle();
+    }
+    majour();
+    setInterval(majour, 15000);
+  }
+})();
+</script>
+</body>
+</html>
